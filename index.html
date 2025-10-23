@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Controle ESP32 - LED</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="container">
+    <h1>Controle do LED (ESP32)</h1>
+    <p id="status">Carregando status...</p>
+
+    <div class="buttons">
+      <button id="btn-on" class="btn btn-on">Ligar</button>
+      <button id="btn-off" class="btn btn-off">Desligar</button>
+    </div>
+  </div>
+
+  <script>
+    const FIREBASE_DATABASE_URL = "https://SEU_PROJETO-default-rtdb.firebaseio.com";
+    const ledEndpoint = `${FIREBASE_DATABASE_URL}/led.json`;
+
+    const statusEl = document.getElementById('status');
+    const btnOn = document.getElementById('btn-on');
+    const btnOff = document.getElementById('btn-off');
+
+    async function lerStatus() {
+      try {
+        const res = await fetch(ledEndpoint);
+        const data = await res.json();
+        const status = data?.status || "Desconhecido";
+        statusEl.textContent = "Status atual: " + status;
+        statusEl.className = status === "ON" ? "status-on" : "status-off";
+      } catch (erro) {
+        statusEl.textContent = "Erro ao ler status: " + erro;
+      }
+    }
+
+    async function setStatus(novoStatus) {
+      try {
+        await fetch(ledEndpoint, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: novoStatus })
+        });
+        await lerStatus();
+      } catch (erro) {
+        statusEl.textContent = "Erro ao enviar comando: " + erro;
+      }
+    }
+
+    btnOn.addEventListener('click', () => setStatus("ON"));
+    btnOff.addEventListener('click', () => setStatus("OFF"));
+
+    lerStatus();
+    setInterval(lerStatus, 3000);
+  </script>
+</body>
+</html>

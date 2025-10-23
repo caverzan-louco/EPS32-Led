@@ -1,0 +1,112 @@
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background: linear-gradient(135deg, #f7f9fc, #e0e6ed);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #333;
+}
+
+.container {
+  background: #fff;
+  padding: 40px 60px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 320px;
+  transition: all 0.3s ease;
+}
+
+.container:hover {
+  transform: translateY(-4px);
+}
+
+
+h1 {
+  font-size: 1.8em;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+
+#status {
+  font-size: 1.1em;
+  margin-bottom: 25px;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: #f1f1f1;
+  display: inline-block;
+  width: 100%;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+.status-on {
+  background-color: #d4edda;
+  color: #155724;
+  font-weight: 600;
+}
+
+.status-off {
+  background-color: #f8d7da;
+  color: #721c24;
+  font-weight: 600;
+}
+
+
+.buttons {
+  display: flex;
+  justify-content: space-around;
+}
+
+.btn {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1em;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+/* Botão Ligar */
+.btn-on {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-on:hover {
+  background-color: #218838;
+  transform: scale(1.05);
+}
+
+/* Botão Desligar */
+.btn-off {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-off:hover {
+  background-color: #c82333;
+  transform: scale(1.05);
+}
+
+
+@media (max-width: 480px) {
+  .container {
+    width: 85%;
+    padding: 30px;
+  }
+
+  h1 {
+    font-size: 1.5em;
+  }
+
+  .btn {
+    padding: 10px 18px;
+    font-size: 0.9em;
+  }
+}
